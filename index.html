@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f4f3e8" />
+    <meta name="description" content="A tiny interactive 3D world with one very big personality. Explore Goose Grounds and keep up with Gerald, the world's silliest goose." />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%232c4937'/%3E%3Cpath d='M19 45c-8-8-2-17 8-15 5 1 7-1 6-7-2-9 10-12 13-4l8 3-8 4c3 15-4 24-15 23z' fill='%23fffdf3'/%3E%3Ccircle cx='41' cy='18' r='2' fill='%232c4937'/%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <title>Goose Grounds — Small world. Big goose energy.</title>
+  </head>
+  <body>
+    <div id="app">
+      <div id="scene" role="img" aria-label="Interactive 3D miniature island with Gerald the goose, a pond, trees, and a picnic area"></div>
+
+      <header class="topbar">
+        <button class="brand" id="brand-button" aria-label="Goose Grounds home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none"><path d="M13 34c-5-7-1-14 7-13 5 1 8-1 7-7-1-7 8-10 11-4l7 3-7 4c2 11-3 19-14 20-5 1-9 0-11-3Z" fill="currentColor"/><circle cx="34.5" cy="10.5" r="1.6" fill="#f4f3e8"/><path d="m39 11 6 2-6 3" fill="#e89345"/></svg>
+          </span>
+          <span class="brand-type">GOOSE<br />GROUNDS<span class="brand-dot">®</span></span>
+        </button>
+
+        <nav class="main-nav" aria-label="Main navigation">
+          <button class="nav-link active" id="world-nav"><span>01</span> The world</button>
+          <button class="nav-link" id="notes-button"><span>02</span> Field notes</button>
+          <button class="nav-link" id="help-button"><span>03</span> How to play</button>
+        </nav>
+
+        <button class="sound-button" id="sound-toggle" aria-pressed="false" aria-label="Turn sound on">
+          <svg class="sound-off-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="m17 9 5 6m0-6-5 6"/></svg>
+          <svg class="sound-on-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15 9a4 4 0 0 1 0 6m2-9a8 8 0 0 1 0 12"/></svg>
+          <span>Sound <b id="sound-label">off</b></span>
+        </button>
+      </header>
+
+      <main class="intro" id="intro">
+        <div class="eyebrow"><span class="tiny-spark">✳</span> WELCOME TO THE WADDLE SIDE</div>
+        <h1>SMALL WORLD.<br /><span>BIG GOOSE</span><br />ENERGY.</h1>
+        <p>A little island with absolutely no rules.<br /> Roam around, ruffle some feathers, and meet<br class="desktop-break" /> the featherbrain in charge.</p>
+        <div class="intro-actions">
+          <button class="primary-button" id="explore-button">
+            Explore the grounds
+            <span class="button-arrow" aria-hidden="true">↗</span>
+          </button>
+          <button class="meet-button" id="meet-button" aria-label="Meet Gerald the goose">
+            <span class="play-icon" aria-hidden="true">▶</span> Meet Gerald
+          </button>
+        </div>
+        <div class="intro-footnote"><span class="little-line"></span> 1 GOOSE. 0 ADULT SUPERVISION.</div>
+      </main>
+
+      <aside class="goose-status" aria-live="polite">
+        <div class="status-eyebrow"><span class="live-dot"></span> LIVE FROM THE GROUNDS</div>
+        <div class="status-main">
+          <div class="gerald-avatar" aria-hidden="true">
+            <svg viewBox="0 0 50 50"><path d="M9 37c-4-7 1-14 10-12 5 1 7-1 6-7-2-9 10-11 12-4l8 3-8 4c3 13-3 21-14 21-6 0-11-1-14-5Z" fill="#fffdf5"/><circle cx="34" cy="14" r="1.5" fill="#2d4938"/><path d="m38 15 8 2-8 4" fill="#e99247"/><path d="M9 35c6-3 12-1 14 6-7 2-12 0-14-6Z" fill="#e5e7dc"/></svg>
+          </div>
+          <div class="status-copy"><strong>Gerald</strong><span id="goose-activity">Plotting something…</span></div>
+          <span class="menace-tag">MENACE</span>
+        </div>
+      </aside>
+
+      <aside class="weather-note">
+        <svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><circle cx="20" cy="20" r="7" fill="currentColor"/><path d="M20 3v5m0 24v5M3 20h5m24 0h5M8 8l4 4m16 16 4 4M8 32l4-4M28 12l4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <div><span>TODAY'S FORECAST</span><strong>100% chance of honking</strong></div>
+      </aside>
+
+      <div class="location-label"><span class="location-cross">+</span><div>YOU ARE HERE<span id="location-name">THE GOOSE GROUNDS</span></div></div>
+
+      <div class="action-dock" aria-label="World actions">
+        <button id="follow-button" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="5"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/></svg>
+          <span>Follow Gerald</span><kbd>F</kbd>
+        </button>
+        <button id="chaos-button" class="chaos-button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m13 2-8 12h7l-1 8 8-12h-7l1-8Z"/></svg>
+          <span>Cause chaos</span><kbd>C</kbd>
+        </button>
+        <span class="dock-divider"></span>
+        <button id="reset-button" class="reset-button" aria-label="Reset the world" title="Reset the world">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 4v6h6M5.5 15a7 7 0 1 0 .5-7l-2 2"/></svg>
+        </button>
+      </div>
+
+      <div class="controls-hint">
+        <span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="5" y="2" width="10" height="16" rx="5"/><path d="M10 2v6"/></svg><b>Drag</b> to look around</span>
+        <i></i><span><b>W A S D</b> to roam</span><i></i><span><b>Scroll</b> to get closer</span>
+      </div>
+
+      <aside class="chaos-meter">
+        <div><span>CHAOS LEVEL</span><strong id="chaos-value">32%</strong></div>
+        <div class="meter-track"><span id="meter-fill"></span></div>
+      </aside>
+
+      <div id="goose-bubble" aria-hidden="true">HONK!</div>
+      <div id="toast" role="status" aria-live="polite"></div>
+
+      <dialog id="notes-modal" class="modal">
+        <button class="modal-close" aria-label="Close field notes">×</button>
+        <span class="modal-kicker">THE UNOFFICIAL FIELD GUIDE</span>
+        <h2>Know your goose.</h2>
+        <p class="modal-intro">Important observations from a very unscientific little island.</p>
+        <div class="field-card gerald-card">
+          <span class="field-number">SPECIMEN 001</span>
+          <h3>Gerald <em>“The Menace”</em></h3>
+          <p>Professional breadcrumb critic. Amateur goose. Known to guard a pond that nobody else wants.</p>
+          <div class="goose-stats"><span>FLIGHT <b>Rarely</b></span><span>FOCUS <b>Bread</b></span><span>DANGER <b>Silly</b></span></div>
+        </div>
+        <div class="field-grid">
+          <div class="field-card"><span class="field-icon">♒</span><h3>Wobbly Pond</h3><p>Perfect for lily pads, dramatic entrances, and absolutely no swimming lessons.</p></div>
+          <div class="field-card"><span class="field-icon">⌁</span><h3>Picnic Point</h3><p>Sandwiches have a suspiciously short life expectancy around here.</p></div>
+          <div class="field-card"><span class="field-icon">♧</span><h3>The Wild Bit</h3><p>Home to the island's finest trees and at least three suspicious rustles.</p></div>
+        </div>
+        <div class="modal-foot">REMEMBER: YOU ARE A GUEST IN GERALD'S WORLD.</div>
+      </dialog>
+
+      <dialog id="help-modal" class="modal help-modal">
+        <button class="modal-close" aria-label="Close instructions">×</button>
+        <span class="modal-kicker">A QUICK LESSON IN GOOSE</span>
+        <h2>Make yourself at home.</h2>
+        <p class="modal-intro">There is no winning here. There is only waddling.</p>
+        <div class="help-list">
+          <div><span class="help-icon">↔</span><p><strong>Look around</strong>Click and drag to orbit the island. Scroll or pinch to zoom.</p></div>
+          <div><span class="help-icon">W</span><p><strong>Roam the grounds</strong>Use W A S D or the arrow keys to move your view. Click the grass to wander there.</p></div>
+          <div><span class="help-icon">H</span><p><strong>Make some noise</strong>Click Gerald or press H to honk. It serves no purpose. It is essential.</p></div>
+          <div><span class="help-icon">C</span><p><strong>Start some trouble</strong>Press C for chaos mode, or F to follow Gerald on his next bad decision.</p></div>
+        </div>
+        <button class="primary-button modal-done">Got it. Let's get silly. <span class="button-arrow">↗</span></button>
+      </dialog>
+
+      <div id="loading-screen">
+        <div class="loading-goose">H<span>Ö</span>NK</div>
+        <span>GROWING THE GRASS. WAKING THE GOOSE.</span>
+        <div class="loading-track"><i></i></div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
